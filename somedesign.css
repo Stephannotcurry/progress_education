@@ -1,0 +1,91 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #14141d;
+    color: #d4d4d4;
+    min-height: 100vh; /* Чтобы контейнер мог центрироваться по вертикали */
+    display: flex;
+    justify-content: left;
+    align-items: left; /* Центрирование по вертикали */
+}
+
+.container {
+    text-align: left;
+    width: 100%;
+    max-width: 600px; /* Уже, чем было, для компактности */
+}
+
+.button-with-progress_Python {
+    position: relative; /* Родитель для абсолютного позиционирования */
+    width: 100%;
+    margin-bottom: 15px; /* Отступ между блоками (кнопка + прогресс) */
+}
+
+progress {
+    width: 100%;
+    height: 10px; /* Высота прогресс-бара */
+    -webkit-appearance: none; /* Убираем стандартный стиль (для Safari/Chrome) */
+    appearance: none;
+    border-radius: 10px; /* Закругленные углы */
+}
+
+.progress-value {
+    position: absolute;
+    top: 83%;
+    left: 50%;
+    font-size: 10px;
+    color: #000; /* Черный текст (можно поменять) */
+}
+
+.button-with-progress_Kafka {
+    position: relative; /* Родитель для абсолютного позиционирования */
+    width: 100%;
+    margin-bottom: 15px; /* Отступ между блоками (кнопка + прогресс) */
+}
+
+.button-with-progress_js {
+    position: relative; /* Родитель для абсолютного позиционирования */
+    width: 100%;
+    margin-bottom: 15px; /* Отступ между блоками (кнопка + прогресс) */
+}
+
+.button-with-progress_docker {
+    position: relative; /* Родитель для абсолютного позиционирования */
+    width: 100%;
+    margin-bottom: 15px; /* Отступ между блоками (кнопка + прогресс) */
+}
+
+.button-with-progress_CICD {
+    position: relative; /* Родитель для абсолютного позиционирования */
+    width: 100%;
+    margin-bottom: 15px; /* Отступ между блоками (кнопка + прогресс) */
+}
+
+.button-with-progress_Java {
+    position: relative; /* Родитель для абсолютного позиционирования */
+    width: 100%;
+    margin-bottom: 15px; /* Отступ между блоками (кнопка + прогресс) */
+}
+
+.btn {
+    width: 110px;
+    height: 50px;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #cf5a17;
+    color:#d4d4d4;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: all 0.3s;
+    width: 100%; /* Чтобы кнопки растягивались на всю ширину ячейки */
+}
+
+.btn:hover {
+    background-color: #45a049;
+    transform: translateY(-3px); /* Эффект "поднятия" при наведении */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
