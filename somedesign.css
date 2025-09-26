@@ -22,17 +22,22 @@ body {
     margin-bottom: 15px; /* Отступ между блоками (кнопка + прогресс) */
 }
 
-progress {
+progress { 
     width: 100%;
-    height: 10px; /* Высота прогресс-бара */
-    -webkit-appearance: none; /* Убираем стандартный стиль (для Safari/Chrome) */
-    appearance: none;
-    border-radius: 10px; /* Закругленные углы */
+    height: 20px; /* Высота прогресс-бара */
+    position:relative;
+    transition: all 0.3s;
 }
 
-.progress-value {
+.skill:hover {
+    transform: translateY(-1.5px); /* Эффект "поднятия" при наведении */
+    box-shadow: 0 4px 8px rgb(74, 74, 74);
+    position:relative;
+}
+
+.skill-value {
     position: absolute;
-    top: 83%;
+    top: 78%;
     left: 50%;
     font-size: 10px;
     color: #000; /* Черный текст (можно поменять) */
@@ -63,6 +68,17 @@ progress {
 }
 
 .button-with-progress_Java {
+    position: relative; /* Родитель для абсолютного позиционирования */
+    width: 100%;
+    margin-bottom: 15px; /* Отступ между блоками (кнопка + прогресс) */
+}
+
+.button-with-progress_rest {
+    position: relative; /* Родитель для абсолютного позиционирования */
+    width: 100%;
+    margin-bottom: 15px; /* Отступ между блоками (кнопка + прогресс) */
+}
+.button-with-progress_ETL_ELT {
     position: relative; /* Родитель для абсолютного позиционирования */
     width: 100%;
     margin-bottom: 15px; /* Отступ между блоками (кнопка + прогресс) */

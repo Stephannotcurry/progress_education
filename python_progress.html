@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<h1>Python</h1>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Python_page</title>
+  <link rel="stylesheet" href="python_style.css">
+</head>
+<body>
+  <section>
+    <details>
+      <summary>Раздел 1:</summary>
+      <p>Раздел рассказывает о этом</p> <label><input type="checkbox" class = "section-check-python"> </label> 
+      <p><label> <input type="checkbox" class = "section-check-python"> </label></p>
+      <p><label><input type="checkbox" class = "section-check-python"> </label></p> 
+      <pre><code></code></pre>
+    </details>
+  </section>
+
+  <section>
+    <details>
+      <summary>Раздел 2:</summary>
+      <p>Раздел рассказывает о этом</p> <label><input type="checkbox" class = "section-check-python"> </label> 
+      <pre><code> </code></pre>
+    </details>
+  </section>
+
+  <section>
+    <details>
+      <summary>Раздел 3:</summary>
+      <p>Раздел рассказывает о этом</p> <label><input type="checkbox" class = "section-check-python"> </label>                  
+      <pre><code> </code></pre>
+    </details>
+  </section>
+
+  <section>
+    <details>
+      <summary>Раздел 4:</summary>
+      <p>Раздел рассказывает о этом</p> <label><input type="checkbox" class = "section-check-python"> </label>           
+      <pre><code> </code></pre>
+    </details>
+  </section>
+
+  <section>
+    <details>
+      <summary>Раздел 5:</summary>
+      <p>Раздел рассказывает о этом</p> <label><input type="checkbox" class = "section-check-python"> </label> 
+      <pre><code> </code></pre>
+    </details>
+  </section>
+
+  <section>
+    <details>
+      <summary>Раздел 6:</summary>
+      <p>Раздел рассказывает о этом</p> <label><input type="checkbox" class = "section-check-python"> </label> 
+      <pre><code> </code></pre>
+    </details>
+  </section>
+
+  <section>
+    <details>
+      <summary>Раздел 7:</summary>
+      <p>Раздел рассказывает о этом</p> <label><input type="checkbox" class = "section-check-python"> </label> 
+      <pre><code> </code></pre>
+    </details>
+  </section>
+
+  <div class = "button-back_to_main">
+    <a href="main.html" class="btn">Обратно</a>
+  </div>
+
+  <script> 
+    const checkboxes = document.querySelectorAll(".section-check-python");
+
+    checkboxes.forEach((checkbox, index) => { 
+      const saved = localStorage.getItem("check_" + index);
+      if (saved === "true") checkbox.checked = true;
+ 
+      checkbox.addEventListener("change", () => {
+        localStorage.setItem("check_" + index, checkbox.checked);
+      });
+    });
+ 
+    localStorage.setItem("total_checkboxes_python", checkboxes.length);
+  </script>
+</body>
+</html>
