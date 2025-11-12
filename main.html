@@ -18,67 +18,66 @@
           <div class = "button-with-progress_Kafka">
             <a href="kafka_progress.html" class="btn">Kafka</a>
             <progress class = "skill" id="progress_bar_kafka" value="0" max="100"></progress>
-            <span class="skill-value">0%</span>
+            <span class="skill-value" id = "Progress_kafka">0%</span>
           </div>
 
           <div class = "button-with-progress_js">
             <a href="js_css_html_progress.html" class="btn">Frontend</a>
             <progress class = "skill" id="progress_bar_front" value="0" max="100"></progress>
-            <span class="skill-value">0%</span>
+            <span class="skill-value" id = "Progress_front">0%</span>
           </div>
 
           <div class = "button-with-progress_docker">
             <a href="docker_progress.html" class="btn">Docker</a>
             <progress class = "skill" id="progress_bar_docker" value="0" max="100"></progress>
-            <span class="skill-value">0%</span>
+            <span class="skill-value" id = "Progress_docker">0%</span>
           </div>
 
           <div class = "button-with-progress_CICD">
             <a href="CICD_progress.html" class="btn">CI/CD</a>
             <progress class = "skill" id="progress_bar_CICD" value="0" max="100"></progress>
-            <span class="skill-value">0%</span>
+            <span class="skill-value" id = "Progress_CICD">0%</span>
           </div>
 
           <div class = "button-with-progress_Java">
             <a href="java_progress.html" class="btn">Java</a>
             <progress class = "skill" id="progress_bar_java" value="0" max="100"></progress>
-            <span class="skill-value">0%</span>
+            <span class="skill-value" id = "Progress_java">0%</span>
           </div>
 
           <div class = "button-with-progress_rest">
             <a href="rest_progress.html" class="btn">Rest</a>
             <progress class = "skill" id="progress_bar_rest" value="0" max="100"></progress>
-            <span class="skill-value">0%</span>
+            <span class="skill-value" id = "Progress_rest">0%</span>
           </div>
 
           <div class = "button-with-progress_ETL_ELT">
             <a href="ETL_ELT_progress.html" class="btn">ETL/ELT</a>
             <progress class = "skill" id="progress_bar_ETL/ELT" value="0" max="100"></progress>
-            <span class="skill-value">0%</span>
+            <span class="skill-value" id = "Progress_ETLELT">0%</span>
           </div>
 
         </div>
 
       <script>
-        const total_per_py = localStorage.getItem("total_checkboxes_python") || 0;
-        const total_per_kafka = localStorage.getItem("total_checkboxes_kafka") || 0;
-        const total_per_front = localStorage.getItem("total_checkboxes_front") || 0;
-        const total_per_java = localStorage.getItem("total_checkboxes_java") || 0;
-        const total_per_docker = localStorage.getItem("total_checkboxes_docker") || 0;
-        const total_per_CICD = localStorage.getItem("total_checkboxes_CICD") || 0;
-        const total_per_ETLELT = localStorage.getItem("total_checkboxes_ETLELT") || 0;
-        const total_per_rest = localStorage.getItem("total_checkboxes_rest") || 0;
-        let checked = 0;
+        const percent_py = localStorage.getItem("total_checkboxes_python") || 0;
+        const percent_kafka = localStorage.getItem("total_checkboxes_kafka") || 0;
+        const percent_front = localStorage.getItem("total_checkboxes_front") || 0;
+        const percent_java = localStorage.getItem("total_checkboxes_java") || 0;
+        const percent_docker = localStorage.getItem("total_checkboxes_docker") || 0;
+        const percent_CICD = localStorage.getItem("total_checkboxes_CICD") || 0;
+        const percent_ETLELT = localStorage.getItem("total_checkboxes_ETLELT") || 0;
+        const percent_rest = localStorage.getItem("total_checkboxes_rest") || 0;
+        
 
-        for (let i = 0; i < total_per_py; i++) {
-          if (localStorage.getItem("check_" + i) === "true") {
-            checked++;
-          }
-        }
-
-        const percent = total_per_py > 0 ? Math.round((checked / total_per_py) * 100) : 0;
-
-        document.getElementById("Progress_python").textContent = `${percent}%`;
+        document.getElementById("Progress_python").textContent = `${percent_py}%`;
+        document.getElementById("Progress_kafka").textContent = `${percent_kafka}%`;
+        document.getElementById("Progress_front").textContent = `${percent_front}%`;
+        document.getElementById("Progress_docker").textContent = `${percent_docker}%`;
+        document.getElementById("Progress_CICD").textContent = `${percent_CICD}%`;
+        document.getElementById("Progress_java").textContent = `${percent_java}%`;
+        document.getElementById("Progress_rest").textContent = `${percent_rest}%`;
+        document.getElementById("Progress_ETLELT").textContent = `${percent_ETLELT}%`;
       </script>
     </div>
 </body>

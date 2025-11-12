@@ -68,19 +68,28 @@
     <a href="main.html" class="btn">Обратно</a>
   </div>
 
-  <script> 
-    const checkboxes = document.querySelectorAll(".section-check-CICD");
+  <script>
+    const checkboxes = document.querySelectorAll('.section-check-CICD');
 
-    checkboxes.forEach((checkbox, index) => { 
-      const saved = localStorage.getItem("check_" + index);
-      if (saved === "true") checkbox.checked = true;
- 
-      checkbox.addEventListener("change", () => {
-        localStorage.setItem("check_" + index, checkbox.checked);
-      });
+    checkboxes.forEach((checkbox, index) => {
+      const savedState = localStorage.getItem('checkbox_CICD_' + index);
+      if (savedState === 'true') checkbox.checked = true;
     });
- 
-    localStorage.setItem("total_checkboxes_CICD", checkboxes.length);
-  </script>
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      const checked = document.querySelectorAll('.section-check-CICD:checked').length;
+      const percent = Math.round((checked / total) * 100);
+      localStorage.setItem('total_checkboxes_CICD', percent);
+
+      checkboxes.forEach((checkbox, index) => {
+        localStorage.setItem('checkbox_CICD_' + index, checkbox.checked);
+      });
+    }
+
+    checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+
+    updateProgress();
+  </script> 
 </body>
 </html>

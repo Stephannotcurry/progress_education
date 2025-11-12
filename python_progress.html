@@ -11,7 +11,7 @@
   <section>
     <details>
       <summary>Раздел 1:</summary>
-      <p>Раздел рассказывает о этом</p> <label><input type="checkbox" class = "section-check-python"> </label> 
+      <p>Раздел рассказывает о этом</p> <label><input type="checkbox" class = "section-check-python"> </label><br> 
       <p><label> <input type="checkbox" class = "section-check-python"> </label></p>
       <p><label><input type="checkbox" class = "section-check-python"> </label></p> 
       <pre><code></code></pre>
@@ -21,7 +21,7 @@
   <section>
     <details>
       <summary>Раздел 2:</summary>
-      <p>Раздел рассказывает о этом</p> <label><input type="checkbox" class = "section-check-python"> </label> 
+      <p>Раздел рассказывает о этом</p> <label><input type="checkbox" class = "section-check-python"> </label><br> 
       <pre><code> </code></pre>
     </details>
   </section>
@@ -29,7 +29,7 @@
   <section>
     <details>
       <summary>Раздел 3:</summary>
-      <p>Раздел рассказывает о этом</p> <label><input type="checkbox" class = "section-check-python"> </label>                  
+      <p>Раздел рассказывает о этом</p> <label><input type="checkbox" class = "section-check-python"> </label><br>                  
       <pre><code> </code></pre>
     </details>
   </section>
@@ -37,7 +37,7 @@
   <section>
     <details>
       <summary>Раздел 4:</summary>
-      <p>Раздел рассказывает о этом</p> <label><input type="checkbox" class = "section-check-python"> </label>           
+      <p>Раздел рассказывает о этом</p> <label><input type="checkbox" class = "section-check-python"> </label><br>           
       <pre><code> </code></pre>
     </details>
   </section>
@@ -45,7 +45,7 @@
   <section>
     <details>
       <summary>Раздел 5:</summary>
-      <p>Раздел рассказывает о этом</p> <label><input type="checkbox" class = "section-check-python"> </label> 
+      <p>Раздел рассказывает о этом</p> <label><input type="checkbox" class = "section-check-python"> </label><br> 
       <pre><code> </code></pre>
     </details>
   </section>
@@ -53,7 +53,7 @@
   <section>
     <details>
       <summary>Раздел 6:</summary>
-      <p>Раздел рассказывает о этом</p> <label><input type="checkbox" class = "section-check-python"> </label> 
+      <p>Раздел рассказывает о этом</p> <label><input type="checkbox" class = "section-check-python"> </label><br> 
       <pre><code> </code></pre>
     </details>
   </section>
@@ -61,7 +61,7 @@
   <section>
     <details>
       <summary>Раздел 7:</summary>
-      <p>Раздел рассказывает о этом</p> <label><input type="checkbox" class = "section-check-python"> </label> 
+      <p>Раздел рассказывает о этом</p> <label><input type="checkbox" class = "section-check-python"> </label><br>
       <pre><code> </code></pre>
     </details>
   </section>
@@ -70,19 +70,28 @@
     <a href="main.html" class="btn">Обратно</a>
   </div>
 
-  <script> 
-    const checkboxes = document.querySelectorAll(".section-check-python");
+  <script>
+    const checkboxes = document.querySelectorAll('.section-check-python');
 
-    checkboxes.forEach((checkbox, index) => { 
-      const saved = localStorage.getItem("check_" + index);
-      if (saved === "true") checkbox.checked = true;
- 
-      checkbox.addEventListener("change", () => {
-        localStorage.setItem("check_" + index, checkbox.checked);
-      });
+    checkboxes.forEach((checkbox, index) => {
+      const savedState = localStorage.getItem('checkbox_python_' + index);
+      if (savedState === 'true') checkbox.checked = true;
     });
- 
-    localStorage.setItem("total_checkboxes_python", checkboxes.length);
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      const checked = document.querySelectorAll('.section-check-python:checked').length;
+      const percent = Math.round((checked / total) * 100);
+      localStorage.setItem('total_checkboxes_python', percent);
+
+      checkboxes.forEach((checkbox, index) => {
+        localStorage.setItem('checkbox_python_' + index, checkbox.checked);
+      });
+    }
+
+    checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+
+    updateProgress();
   </script>
 </body>
 </html>

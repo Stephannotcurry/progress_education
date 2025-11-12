@@ -68,19 +68,28 @@
     <a href="main.html" class="btn">Обратно</a>
   </div>
 
-  <script> 
-    const checkboxes = document.querySelectorAll(".section-check-ETLELT");
+  <script>
+    const checkboxes = document.querySelectorAll('.section-check-ETLELT');
 
-    checkboxes.forEach((checkbox, index) => { 
-      const saved = localStorage.getItem("check_" + index);
-      if (saved === "true") checkbox.checked = true;
- 
-      checkbox.addEventListener("change", () => {
-        localStorage.setItem("check_" + index, checkbox.checked);
-      });
+    checkboxes.forEach((checkbox, index) => {
+      const savedState = localStorage.getItem('checkbox_ETLELT_' + index);
+      if (savedState === 'true') checkbox.checked = true;
     });
- 
-    localStorage.setItem("total_checkboxes_ETLELT", checkboxes.length);
-  </script>
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      const checked = document.querySelectorAll('.section-check-ETLELT:checked').length;
+      const percent = Math.round((checked / total) * 100);
+      localStorage.setItem('total_checkboxes_ETLELT', percent);
+
+      checkboxes.forEach((checkbox, index) => {
+        localStorage.setItem('checkbox_ETLELT_' + index, checkbox.checked);
+      });
+    }
+
+    checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+
+    updateProgress();
+  </script> 
 </body>
 </html>
